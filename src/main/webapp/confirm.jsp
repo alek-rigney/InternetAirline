@@ -60,7 +60,7 @@
                 <span>${returnFlight.fdate} at ${returnFlight.ftime}</span>
                 <span>${returnFlight.formattedPrice}</span>
               </div>
-              <div class="summary-row" style="color: var(--accent); font-weight: 600;">
+              <div class="summary-row summary-discount">
                 <span>Round-Trip Special Discount</span>
                 <span>40% Discount Applied</span>
                 <span></span>
@@ -118,8 +118,7 @@
             <input type="hidden" name="qty" value="${quantity}" />
 
             <div class="btn-group">
-              <button type="submit" class="btn btn-primary" id="confirm-purchase"
-                style="font-size: 1.1rem; padding: 0.85rem 2rem;">
+              <button type="submit" class="btn btn-primary btn-lg" id="confirm-purchase">
                 Place Reservation Order
               </button>
               <a href="${pageContext.request.contextPath}/billing" class="btn btn-outline">Edit Billing Info</a>

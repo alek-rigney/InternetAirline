@@ -59,7 +59,7 @@
           <h3>Choose your return option:</h3>
 
           <!-- Option: No return flight (One-way) -->
-          <label class="flight-radio-card" style="border-left: 4px solid #64748b;">
+          <label class="flight-radio-card oneway">
             <input type="radio" name="returnChoice" value="none" <c:if test="${empty returnFlights}">checked</c:if> />
             <div class="flight-card-details">
               <div>
@@ -68,7 +68,7 @@
               </div>
               <div></div>
               <div></div>
-              <div class="flight-card-price" style="font-size: 1rem; color: #64748b;">
+              <div class="flight-card-price oneway-label">
                 One-Way
               </div>
             </div>
@@ -76,10 +76,10 @@
 
           <!-- Return Flight List -->
           <c:if test="${not empty returnFlights}">
-            <p style="margin-top: 1rem; font-weight: 600;">Available Return Flights on ${returnDate} (40% discount
+            <p class="return-list-heading">Available Return Flights on ${returnDate} (40% discount
               applies!):</p>
             <c:forEach var="rf" items="${returnFlights}" varStatus="status">
-              <label class="flight-radio-card" style="border-left: 4px solid var(--accent);">
+              <label class="flight-radio-card return-option">
                 <input type="radio" name="returnChoice" value="${rf.fid}" <c:if test="${status.first}">checked
           </c:if> />
           <div class="flight-card-details">
@@ -104,7 +104,7 @@
           </c:if>
 
           <c:if test="${empty returnFlights}">
-            <p style="color: #64748b; font-style: italic; margin: 1rem 0;">
+            <p class="empty-return-note">
               No scheduled return flights found for the specified return date. You may proceed with a one-way flight.
             </p>
           </c:if>

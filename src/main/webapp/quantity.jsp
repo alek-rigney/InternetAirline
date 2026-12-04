@@ -69,7 +69,7 @@
                   <span>${returnFlight.fdate} at ${returnFlight.ftime}</span>
                   <span>${returnFlight.formattedPrice}</span>
                 </div>
-                <div class="summary-row" style="color: var(--accent); font-weight: 600;">
+                <div class="summary-row summary-discount">
                   <span>Round-Trip Discount Applied (40% OFF)</span>
                   <span></span>
                   <span>Price per passenger:</span>
@@ -79,7 +79,7 @@
                 </div>
               </c:when>
               <c:otherwise>
-                <div class="summary-row" style="color: #64748b;">
+                <div class="summary-row summary-muted">
                   <span>Trip Type: One-Way</span>
                   <span></span>
                   <span>Price per passenger:</span>
@@ -104,7 +104,7 @@
               </select>
             </div>
 
-            <div class="order-summary" style="max-width: 400px; margin: 1.5rem 0;">
+            <div class="order-summary price-summary-box">
               <div class="summary-row total-row">
                 <span>Total Estimated Price:</span>
                 <span id="calculated-total">

@@ -44,8 +44,8 @@
             <c:when test="${isSuccess}">
               <!-- Successful Reservation -->
               <div class="alert alert-success">
-                <h2 style="color: #03543f; margin-bottom: 0.5rem;">Reservation Successful!</h2>
-                <p style="font-size: 1.15rem; margin-bottom: 0;">
+                <h2 class="alert-title-success">Reservation Successful!</h2>
+                <p class="alert-lead">
                   Thank you, <strong>
                     <c:out value="${customer.name}" />
                   </strong>. Your airline tickets have been confirmed.
@@ -54,7 +54,7 @@
 
               <div class="order-summary">
                 <h3>Reservation Receipt</h3>
-                <div class="summary-row" style="font-size: 1.15rem; color: var(--primary);">
+                <div class="summary-row summary-order-num">
                   <strong>Order Confirmation Number:</strong>
                   <strong>#
                     <c:out value="${orderNumber}" />
@@ -99,7 +99,7 @@
                 </div>
               </div>
 
-              <div class="order-summary" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+              <div class="order-summary delivery-summary">
                 <h4>Delivery Status</h4>
                 <p>
                   <strong>E-Ticket Confirmation:</strong> Generated and dispatched to <strong>
@@ -123,8 +123,8 @@
             <c:otherwise>
               <!-- Transaction Aborted -->
               <div class="alert alert-danger">
-                <h2 style="color: var(--danger); margin-bottom: 0.5rem;">Transaction Aborted</h2>
-                <p style="font-size: 1.05rem; margin-bottom: 0;">
+                <h2 class="alert-title-danger">Transaction Aborted</h2>
+                <p class="alert-sub">
                   <c:out value="${errorMessage}" />
                 </p>
               </div>

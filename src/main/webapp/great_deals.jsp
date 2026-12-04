@@ -67,7 +67,7 @@
                   <form action="${pageContext.request.contextPath}/great-deals" method="post"
                     style="margin-bottom: 0.75rem;">
                     <input type="hidden" name="dealFid" value="${deal.fid}" />
-                    <div class="flight-radio-card" style="border-left: 5px solid var(--secondary);">
+                    <div class="flight-radio-card deal-card">
                       <div class="flight-card-details">
                         <div>
                           <strong>Flight #${deal.fnumber}</strong><br />

@@ -1,14 +1,25 @@
 :root {
   --primary: #0b4f8a;
   --primary-hover: #083b68;
+  --primary-light: #1a6cb5;
   --secondary: #e67e22;
   --secondary-hover: #d35400;
   --accent: #27ae60;
   --bg-color: #f4f7f9;
-  --card-bg: #ffffff;
+  --surface-subtle: #f8fafc;
+  --white: #ffffff;
   --text-color: #2c3e50;
+  --muted: #64748b;
   --border-color: #dcdfe3;
   --danger: #c0392b;
+  --danger-bg: #fde8e8;
+  --danger-border: #f8b4b4;
+  --success-text: #03543f;
+  --success-bg: #def7ec;
+  --success-border: #84e1bc;
+  --info-text: #1e429f;
+  --info-bg: #e1effe;
+  --info-border: #a4cafe;
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -29,7 +40,7 @@ body {
 }
 
 header {
-  background: linear-gradient(135deg, #0b4f8a 0%, #1a6cb5 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   position: sticky;
   top: 0;
@@ -47,20 +58,20 @@ header {
 
 .site-brand h1 {
   font-size: 1.5rem;
-  color: #ffffff;
+  color: var(--white);
   letter-spacing: 0.5px;
 }
 
 .site-brand .user-badge {
   font-size: 0.9rem;
-  color: #e0f2fe;
+  color: var(--info-bg);
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
 .site-brand .user-badge a.logout-link {
-  color: #ffffff;
+  color: var(--white);
   background-color: rgba(255, 255, 255, 0.2);
   padding: 0.25rem 0.65rem;
   border-radius: 4px;
@@ -90,7 +101,7 @@ header {
 }
 
 .navbar .nav-list li a {
-  color: #ffffff;
+  color: var(--white);
   text-decoration: none;
   font-weight: 500;
   padding: 0.4rem 0.8rem;
@@ -108,7 +119,7 @@ main {
   width: 95%;
   margin: 2rem auto;
   padding: 2rem;
-  background-color: var(--card-bg);
+  background-color: var(--white);
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   flex: 1;
@@ -134,21 +145,21 @@ p {
 }
 
 .alert-danger {
-  background-color: #fde8e8;
+  background-color: var(--danger-bg);
   color: var(--danger);
-  border: 1px solid #f8b4b4;
+  border: 1px solid var(--danger-border);
 }
 
 .alert-success {
-  background-color: #def7ec;
-  color: #03543f;
-  border: 1px solid #84e1bc;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
 }
 
 .alert-info {
-  background-color: #e1effe;
-  color: #1e429f;
-  border: 1px solid #a4cafe;
+  background-color: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid var(--info-border);
 }
 
 .form-grid {
@@ -168,7 +179,7 @@ p {
   font-weight: 600;
   font-size: 0.9rem;
   margin-bottom: 0.4rem;
-  color: #374151;
+  color: var(--text-color);
 }
 
 .form-group input,
@@ -179,7 +190,7 @@ p {
   border-radius: 6px;
   font-size: 1rem;
   font-family: inherit;
-  background-color: #ffffff;
+  background-color: var(--white);
   transition: border-color 0.2s;
 }
 
@@ -194,7 +205,7 @@ p {
 .form-group input.input-error,
 .form-group select.input-error {
   border-color: var(--danger);
-  background-color: #fff8f8;
+  background-color: var(--danger-bg);
 }
 
 .flight-table {
@@ -212,17 +223,17 @@ p {
 }
 
 .flight-table th {
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
   font-weight: 600;
-  color: #475569;
+  color: var(--muted);
 }
 
 .flight-table tr:hover {
-  background-color: #f1f5f9;
+  background-color: var(--bg-color);
 }
 
 .flight-table tr.selected-row {
-  background-color: #e0f2fe;
+  background-color: var(--info-bg);
 }
 
 .flight-radio-card {
@@ -234,12 +245,12 @@ p {
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 .flight-radio-card:hover {
   border-color: var(--primary);
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
 }
 
 .flight-radio-card input[type="radio"] {
@@ -279,7 +290,7 @@ p {
 
 .btn-primary {
   background-color: var(--primary);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .btn-primary:hover {
@@ -288,7 +299,7 @@ p {
 
 .btn-secondary {
   background-color: var(--secondary);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .btn-secondary:hover {
@@ -297,7 +308,7 @@ p {
 
 .btn-success {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .btn-outline {
@@ -307,7 +318,7 @@ p {
 }
 
 .btn-outline:hover {
-  background-color: #f0f7ff;
+  background-color: var(--info-bg);
 }
 
 .btn-group {
@@ -317,7 +328,7 @@ p {
 }
 
 .order-summary {
-  background-color: #f8fafc;
+  background-color: var(--surface-subtle);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 1.5rem;
@@ -333,7 +344,7 @@ p {
 
 .summary-row.total-row {
   border-bottom: none;
-  border-top: 2px solid #cbd5e1;
+  border-top: 2px solid var(--border-color);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--primary);
@@ -344,9 +355,96 @@ p {
 footer {
   text-align: center;
   padding: 1.5rem;
-  color: #64748b;
+  color: var(--muted);
   font-size: 0.85rem;
   border-top: 1px solid var(--border-color);
   margin-top: auto;
-  background-color: #ffffff;
+  background-color: var(--white);
+}
+
+.field-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.btn-lg {
+  font-size: 1.1rem;
+  padding: 0.85rem 2rem;
+}
+
+.info-list {
+  margin-left: 1.5rem;
+  line-height: 1.8;
+}
+
+.flight-radio-card.deal-card {
+  border-left: 5px solid var(--secondary);
+}
+
+.flight-radio-card.oneway {
+  border-left: 4px solid var(--muted);
+}
+
+.flight-radio-card.return-option {
+  border-left: 4px solid var(--accent);
+}
+
+.flight-card-price.oneway-label {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.return-list-heading {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.empty-return-note {
+  color: var(--muted);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+.price-summary-box {
+  max-width: 400px;
+  margin: 1.5rem 0;
+}
+
+.summary-discount {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.summary-muted {
+  color: var(--muted);
+}
+
+.summary-order-num {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.delivery-summary {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.alert-title-success {
+  color: var(--success-text);
+  margin-bottom: 0.5rem;
+}
+
+.alert-title-danger {
+  color: var(--danger);
+  margin-bottom: 0.5rem;
+}
+
+.alert-lead {
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+.alert-sub {
+  font-size: 1.05rem;
+  margin-bottom: 0;
 }

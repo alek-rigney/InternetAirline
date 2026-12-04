@@ -57,7 +57,7 @@
               class="<c:if test='${errorCardNumber}'>input-error</c:if>" placeholder="e.g. 4111 2222 3333 4444"
               maxlength="19" required autocomplete="cc-number" />
             <c:if test="${errorCardNumber}">
-              <small style="color: var(--danger); font-weight: 600;">Invalid card number. Must be 13-19 digits.</small>
+              <small class="field-error">Invalid card number. Must be 13-19 digits.</small>
             </c:if>
           </div>
 
@@ -68,7 +68,7 @@
                 class="<c:if test='${errorCardMonth}'>input-error</c:if>" placeholder="MM (e.g. 08)" required
                 autocomplete="cc-exp-month" />
               <c:if test="${errorCardMonth}">
-                <small style="color: var(--danger); font-weight: 600;">Invalid month (1 - 12).</small>
+                <small class="field-error">Invalid month (1 - 12).</small>
               </c:if>
             </div>
 
@@ -78,7 +78,7 @@
                 class="<c:if test='${errorCardYear}'>input-error</c:if>" placeholder="YYYY (e.g. 2028)" required
                 autocomplete="cc-exp-year" />
               <c:if test="${errorCardYear}">
-                <small style="color: var(--danger); font-weight: 600;">Invalid or expired year.</small>
+                <small class="field-error">Invalid or expired year.</small>
               </c:if>
             </div>
           </div>
