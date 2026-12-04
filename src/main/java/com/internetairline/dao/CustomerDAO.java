@@ -103,6 +103,7 @@ public class CustomerDAO {
     }
 
     public Customer getById(int cid) {
+        /* Select using id as key */
         String sql = "SELECT cid, cname, email, address, password FROM Customer WHERE cid = ?";
 
         try (Connection conn = DatabaseUtil.getConnection();
@@ -116,6 +117,7 @@ public class CustomerDAO {
                             rs.getString("email").trim(),
                             rs.getString("address") != null ? rs.getString("address").trim() : "",
                             rs.getString("password") != null ? rs.getString("password").trim() : "");
+                    // if address or password are null, return empty strings
                 }
             }
         } catch (SQLException e) {
@@ -126,6 +128,7 @@ public class CustomerDAO {
     }
 
     public Customer findByEmail(String email) {
+        /* select using email as search parameter */
         if (email == null) {
             return null;
         }
@@ -142,6 +145,7 @@ public class CustomerDAO {
                             rs.getString("email").trim(),
                             rs.getString("address") != null ? rs.getString("address").trim() : "",
                             rs.getString("password") != null ? rs.getString("password").trim() : "");
+                    // if address or password are null, return empty strings
                 }
             }
         } catch (SQLException e) {

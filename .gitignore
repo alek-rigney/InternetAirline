@@ -1,0 +1,26 @@
+# Maven build output
+target/
+
+# Compiled Java / archives outside target
+*.class
+*.war
+*.ear
+
+# IDE and editor files
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Logs and local environment / database files
+*.log
+*.mv.db
+*.h2.db
+.env
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -43,8 +43,8 @@ public class DatabaseUtil {
         String mode = System.getenv("DB_MODE");
 
         // defaults
-        if (configuredUrl == null) {
-            configuredUrl = "root";
+        if (configuredUser == null) {
+            configuredUser = "root";
         }
         if (configuredPassword == null) {
             configuredPassword = "";
@@ -79,6 +79,7 @@ public class DatabaseUtil {
             LOGGER.log(Level.WARNING,
                     "Could not connect to MySQL at {0} ({1}). Activating embedded database fallback",
                     new Object[] { targetUrl, e.getMessage() });
+            activateEmbeddedDatabase();
         }
     }
 
