@@ -42,9 +42,9 @@
         <main style="max-width: 750px;">
           <c:choose>
             <c:when test="${isSuccess}">
-              <!-- Successful Reservation (Section III & V Page 13) -->
+              <!-- Successful Reservation -->
               <div class="alert alert-success">
-                <h2 style="color: #03543f; margin-bottom: 0.5rem;">🎉 Reservation Successful!</h2>
+                <h2 style="color: #03543f; margin-bottom: 0.5rem;">Reservation Successful!</h2>
                 <p style="font-size: 1.15rem; margin-bottom: 0;">
                   Thank you, <strong>
                     <c:out value="${customer.name}" />
@@ -63,7 +63,7 @@
 
                 <div class="summary-row">
                   <strong>Departure Flight:</strong>
-                  <span>#${reservation.departureFlight.fnumber} (${reservation.departureFlight.origCity.displayName} ➔
+                  <span>#${reservation.departureFlight.fnumber} (${reservation.departureFlight.origCity.displayName} &rarr;
                     ${reservation.departureFlight.destCity.displayName})</span>
                 </div>
                 <div class="summary-row">
@@ -74,7 +74,7 @@
                 <c:if test="${reservation.roundTrip && not empty reservation.returnFlight}">
                   <div class="summary-row">
                     <strong>Return Flight:</strong>
-                    <span>#${reservation.returnFlight.fnumber} (${reservation.returnFlight.origCity.displayName} ➔
+                    <span>#${reservation.returnFlight.fnumber} (${reservation.returnFlight.origCity.displayName} &rarr;
                       ${reservation.returnFlight.destCity.displayName})</span>
                   </div>
                   <div class="summary-row">
@@ -121,9 +121,9 @@
             </c:when>
 
             <c:otherwise>
-              <!-- Transaction Aborted (Section III & V Page 13) -->
+              <!-- Transaction Aborted -->
               <div class="alert alert-danger">
-                <h2 style="color: var(--danger); margin-bottom: 0.5rem;"> Transaction Aborted</h2>
+                <h2 style="color: var(--danger); margin-bottom: 0.5rem;">Transaction Aborted</h2>
                 <p style="font-size: 1.05rem; margin-bottom: 0;">
                   <c:out value="${errorMessage}" />
                 </p>

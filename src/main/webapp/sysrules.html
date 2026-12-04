@@ -36,8 +36,8 @@
       <ul style="margin-left: 1.5rem; line-height: 1.8;">
         <li>A single order may purchase a maximum of <strong>10 tickets</strong> for either one-way or round-trip
           itineraries.</li>
-        <li>Seat availability is maintained in real time by database triggers. If seat capacity is exceeded during
-          transaction processing, the transaction will automatically abort and no charges will be incurred.</li>
+        <li>Seat availability is checked during booking. If there are not enough seats remaining, the transaction is
+          rolled back and no charges are made.</li>
       </ul>
     </section>
 

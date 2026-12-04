@@ -12,8 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 @WebServlet(urlPatterns = { "/create-account", "/create_acct.html" })
 public class CreateAccountServlet extends HttpServlet {
@@ -120,17 +118,11 @@ public class CreateAccountServlet extends HttpServlet {
 
         customer.setCid(cid);
 
-        // Auto-login: Create cookies & session
+        // Auto-login: Create cookie & session
         Cookie userCookie = new Cookie("airline_cid", String.valueOf(cid));
         userCookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
         userCookie.setMaxAge(30 * 24 * 60 * 60); // valid for one month
         response.addCookie(userCookie);
-
-        String encodedName = URLEncoder.encode(customer.getName(), StandardCharsets.UTF_8.name());
-        Cookie nameCookie = new Cookie("sessionUser", encodedName);
-        nameCookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
-        nameCookie.setMaxAge(30 * 24 * 60 * 60);
-        response.addCookie(nameCookie);
 
         HttpSession session = request.getSession();
         session.setAttribute("customer", customer);

@@ -117,7 +117,7 @@ public class QuantityServlet extends HttpServlet {
         if (customerId != null) {
             response.sendRedirect(request.getContextPath() + "/billing");
         } else {
-            // Direct to Page 5: Login Page
+            // Direct to Login Page
             response.sendRedirect(request.getContextPath() + "/login");
         }
     }

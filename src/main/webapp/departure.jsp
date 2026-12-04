@@ -43,7 +43,7 @@
         <p>
           Route: <strong>
             <c:out value="${origCity.displayName}" />
-          </strong> ➔
+          </strong> &rarr;
           <strong>
             <c:out value="${destCity.displayName}" />
           </strong> | Date: <strong>

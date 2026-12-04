@@ -49,7 +49,7 @@
           <h4>Selected Departure Flight:</h4>
           <div class="summary-row">
             <span>Flight #${departureFlight.fnumber} (${departureFlight.className})</span>
-            <span>${departureFlight.origCity.displayName} ➔ ${departureFlight.destCity.displayName}</span>
+            <span>${departureFlight.origCity.displayName} &rarr; ${departureFlight.destCity.displayName}</span>
             <span>${departureFlight.fdate} at ${departureFlight.ftime}</span>
             <strong>${departureFlight.formattedPrice}</strong>
           </div>
@@ -92,7 +92,7 @@
               <small>Date: ${rf.fdate}</small>
             </div>
             <div>
-              <small>${rf.origCity.displayName} ➔ ${rf.destCity.displayName}</small><br />
+              <small>${rf.origCity.displayName} &rarr; ${rf.destCity.displayName}</small><br />
               <small>Seats: ${rf.available} available</small>
             </div>
             <div class="flight-card-price">

@@ -40,11 +40,6 @@ public class LogoutServlet extends HttpServlet {
         cidCookie.setMaxAge(0);
         response.addCookie(cidCookie);
 
-        Cookie userCookie = new Cookie("sessionUser", "");
-        userCookie.setPath(cookiePath);
-        userCookie.setMaxAge(0);
-        response.addCookie(userCookie);
-
         // finally redirect back to home
         response.sendRedirect(request.getContextPath() + "/index.html");
     }

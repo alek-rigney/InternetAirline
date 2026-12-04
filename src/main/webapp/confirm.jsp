@@ -48,7 +48,7 @@
             <h4>Flight Itinerary:</h4>
             <div class="summary-row">
               <span><strong>Departure Flight:</strong> #${departureFlight.fnumber} (${departureFlight.className})</span>
-              <span>${departureFlight.origCity.displayName} ➔ ${departureFlight.destCity.displayName}</span>
+              <span>${departureFlight.origCity.displayName} &rarr; ${departureFlight.destCity.displayName}</span>
               <span>${departureFlight.fdate} at ${departureFlight.ftime}</span>
               <span>${departureFlight.formattedPrice}</span>
             </div>
@@ -56,7 +56,7 @@
             <c:if test="${isRoundTrip && not empty returnFlight}">
               <div class="summary-row">
                 <span><strong>Return Flight:</strong> #${returnFlight.fnumber} (${returnFlight.className})</span>
-                <span>${returnFlight.origCity.displayName} ➔ ${returnFlight.destCity.displayName}</span>
+                <span>${returnFlight.origCity.displayName} &rarr; ${returnFlight.destCity.displayName}</span>
                 <span>${returnFlight.fdate} at ${returnFlight.ftime}</span>
                 <span>${returnFlight.formattedPrice}</span>
               </div>

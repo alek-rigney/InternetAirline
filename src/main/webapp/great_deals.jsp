@@ -43,7 +43,7 @@
           </header>
 
           <main>
-            <h2> Great Deals of the Month</h2>
+            <h2>Great Deals of the Month</h2>
             <p>Hand-picked discount flights selected by our airline administration. Select a deal below to book your
               flight!</p>
 
@@ -75,7 +75,7 @@
                         </div>
                         <div>
                           <strong>Route:</strong><br />
-                          ${deal.origCity.displayName} ➔ ${deal.destCity.displayName}
+                          ${deal.origCity.displayName} &rarr; ${deal.destCity.displayName}
                         </div>
                         <div>
                           <strong>Date & Time:</strong><br />

@@ -13,8 +13,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 @WebServlet(urlPatterns = { "/login", "/login.html" })
 public class LoginServlet extends HttpServlet {
@@ -65,19 +63,12 @@ public class LoginServlet extends HttpServlet {
         userCookie.setMaxAge(30 * 24 * 60 * 60); // 30 days
         response.addCookie(userCookie);
 
-        String encodedName = URLEncoder.encode(customer.getName(), StandardCharsets.UTF_8.name());
-        Cookie nameCookie = new Cookie("sessionUser", encodedName);
-        nameCookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
-        nameCookie.setMaxAge(30 * 24 * 60 * 60);
-        response.addCookie(nameCookie);
-
         HttpSession session = request.getSession();
         session.setAttribute("customer", customer);
         session.setAttribute("customerId", customer.getCid());
         session.setAttribute("sessionUser", customer.getName());
 
-        // Redirect to Page 11 (Enter Billing Information Page) if booking in progress,
-        // else Home
+        // Redirect to billing if booking in progress, else Home
         if (session.getAttribute("selectedDepartureFlightId") != null
                 && session.getAttribute("ticketQuantity") != null) {
             response.sendRedirect(request.getContextPath() + "/billing");

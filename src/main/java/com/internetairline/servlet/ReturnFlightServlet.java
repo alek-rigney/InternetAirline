@@ -64,7 +64,7 @@ public class ReturnFlightServlet extends HttpServlet {
             }
         }
 
-        // Redirect to Page 4: Select Ticket Quantity
+        // Redirect to Select Ticket Quantity
         response.sendRedirect(request.getContextPath() + "/quantity");
     }
 }
